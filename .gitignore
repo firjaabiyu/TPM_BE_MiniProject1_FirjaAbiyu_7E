@@ -1,0 +1,18 @@
+# Dependency (tidak dipakai, tapi aman kalau nanti `npm install`)
+node_modules/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Log & environment
+*.log
+.env
+.env.local
+
+# Build (tidak ada build step, disiapkan untuk nanti)
+dist/

@@ -1,0 +1,14 @@
+{
+  "name": "tpm-be-miniproject1-firjaabiyualhilali-lb75",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SEDUH — manajer resep seduh kopi manual. Mini Project 1 Back End: HTML + Vanilla JavaScript ES Modules.",
+  "scripts": {
+    "start": "npx --yes serve . -l 5500",
+    "dev": "python3 -m http.server 5500"
+  },
+  "keywords": ["vanilla-javascript", "es-modules", "dom", "mini-project"],
+  "author": "Firja Abiyu Alhilali (LB75)",
+  "license": "MIT"
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SEDUH — manajer resep seduh kopi manual. Mini Project 1 Back End, HTML + Vanilla JavaScript ES Modules." />
+  <title>SEDUH — Manajer Resep Seduh Kopi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <div>
+        <h1>SEDUH</h1>
+        <p class="brand-sub">Manajer resep seduh kopi manual</p>
+      </div>
+    </div>
+    <p class="header-note">
+      Data disimpan di memori (array of objects). Muat ulang halaman = data kembali ke contoh awal.
+    </p>
+  </header>
+
+  <main id="main" class="layout">
+    <!-- ================= FORM ================= -->
+    <section class="panel" aria-labelledby="judulForm">
+      <div class="panel-head">
+        <h2 id="judulForm">Tambah resep</h2>
+        <span class="badge" id="modeBadge" hidden>Mode edit</span>
+      </div>
+
+      <form id="formResep" novalidate>
+        <div class="field">
+          <label for="nama">Nama resep <span class="req">*</span></label>
+          <input id="nama" name="nama" type="text" maxlength="40" autocomplete="off"
+                 placeholder="Contoh: V60 Pagi" aria-describedby="err-nama" />
+          <p class="error" id="err-nama" data-err="nama"></p>
+        </div>
+
+        <div class="field">
+          <label for="asal">Asal / roastery <span class="req">*</span></label>
+          <input id="asal" name="asal" type="text" maxlength="40" autocomplete="off"
+                 placeholder="Contoh: Gayo, Aceh" aria-describedby="err-asal" />
+          <p class="error" id="err-asal" data-err="asal"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="metode">Metode <span class="req">*</span></label>
+            <select id="metode" name="metode" aria-describedby="err-metode">
+              <option value="">Pilih metode…</option>
+              <option value="v60">V60</option>
+              <option value="aeropress">Aeropress</option>
+              <option value="frenchpress">French Press</option>
+              <option value="mokapot">Moka Pot</option>
+              <option value="espresso">Espresso</option>
+            </select>
+            <p class="error" id="err-metode" data-err="metode"></p>
+          </div>
+
+          <div class="field">
+            <label for="giling">Tingkat giling <span class="req">*</span></label>
+            <select id="giling" name="giling" aria-describedby="err-giling">
+              <option value="">Pilih gilingan…</option>
+              <option value="halus">Halus</option>
+              <option value="sedang">Sedang</option>
+              <option value="kasar">Kasar</option>
+            </select>
+            <p class="error" id="err-giling" data-err="giling"></p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="dosis">Kopi (gram) <span class="req">*</span></label>
+            <input id="dosis" name="dosis" type="number" min="5" max="60" step="0.5"
+                   inputmode="decimal" placeholder="15" aria-describedby="err-dosis" />
+            <p class="error" id="err-dosis" data-err="dosis"></p>
+          </div>
+
+          <div class="field">
+            <label for="air">Air (ml) <span class="req">*</span></label>
+            <input id="air" name="air" type="number" min="50" max="1000" step="5"
+                   inputmode="numeric" placeholder="250" aria-describedby="err-air" />
+            <p class="error" id="err-air" data-err="air"></p>
+          </div>
+
+          <div class="field">
+            <label for="suhu">Suhu (°C) <span class="req">*</span></label>
+            <input id="suhu" name="suhu" type="number" min="70" max="100" step="1"
+                   inputmode="numeric" placeholder="92" aria-describedby="err-suhu" />
+            <p class="error" id="err-suhu" data-err="suhu"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rating">Rating seduhan: <output id="ratingOut" for="rating">4</output> / 5</label>
+          <input id="rating" name="rating" type="range" min="1" max="5" step="1" value="4" />
+          <p class="error" id="err-rating" data-err="rating"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="tanggal">Terakhir diseduh</label>
+            <input id="tanggal" name="tanggal" type="date" aria-describedby="err-tanggal" />
+            <p class="error" id="err-tanggal" data-err="tanggal"></p>
+          </div>
+
+          <div class="field">
+            <label for="catatan">Catatan</label>
+            <input id="catatan" name="catatan" type="text" maxlength="120" autocomplete="off"
+                   placeholder="Manisnya pas, body tebal…" aria-describedby="err-catatan" />
+            <p class="error" id="err-catatan" data-err="catatan"></p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="btnSimpan">Simpan resep</button>
+          <button class="btn btn-ghost" type="button" id="btnBatal" hidden>Batal edit</button>
+          <button class="btn btn-link" type="button" id="btnResetContoh">Muat data contoh</button>
+        </div>
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- ================= DAFTAR ================= -->
+    <section class="panel" aria-labelledby="judulDaftar">
+      <div class="panel-head">
+        <h2 id="judulDaftar">Rak resep</h2>
+        <span class="badge badge-soft" id="jumlahBadge">0 resep</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="field field-inline">
+          <label for="cari">Cari</label>
+          <input id="cari" type="search" placeholder="Nama resep atau asal…" autocomplete="off" />
+        </div>
+        <div class="field field-inline">
+          <label for="filterMetode">Metode</label>
+          <select id="filterMetode">
+            <option value="semua">Semua</option>
+            <option value="v60">V60</option>
+            <option value="aeropress">Aeropress</option>
+            <option value="frenchpress">French Press</option>
+            <option value="mokapot">Moka Pot</option>
+            <option value="espresso">Espresso</option>
+          </select>
+        </div>
+        <div class="field field-inline">
+          <label for="urutkan">Urutkan</label>
+          <select id="urutkan">
+            <option value="terbaru">Terbaru</option>
+            <option value="rating">Rating tertinggi</option>
+            <option value="rasio">Rasio terkuat</option>
+            <option value="nama">Nama A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <dl class="stats" id="statistik" aria-label="Ringkasan resep"></dl>
+
+      <div class="daftar" id="daftar" aria-live="polite"></div>
+
+      <div class="empty" id="kosong" hidden>
+        <p class="empty-title">Belum ada resep yang cocok.</p>
+        <p class="empty-sub">Ubah kata kunci, atau tambahkan resep baru di formulir.</p>
+      </div>
+
+      <div class="loading" id="loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loadingText">Memproses…</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Mini Project 1 — Back End · Firja Abiyu Alhilali · LB75 ·
+      HTML + Vanilla JS (ES Modules), tanpa framework.
+    </p>
+    <p class="footer-hint">
+      Coba juga <a href="?gagal=1">mode simulasi gagal</a> untuk melihat penanganan <code>try...catch</code>.
+    </p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Aplikasi ini membutuhkan JavaScript untuk mengelola data resep.</p>
+  </noscript>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
