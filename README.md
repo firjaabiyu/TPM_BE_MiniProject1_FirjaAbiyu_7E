@@ -1,7 +1,7 @@
 # SEDUH — Manajer Resep Seduh Kopi Manual
 
 Mini Project 1 — Back End (TPM)
-**Firja Abiyu Alhilali · LB75**
+**Firja Abiyu Alhilali · Kelompok 7**
 
 Aplikasi web interaktif untuk mencatat, mengubah, dan menghapus resep seduh kopi manual.
 Dibangun dengan **HTML + Vanilla JavaScript (ES Modules)** tanpa framework, sebagai prototipe
