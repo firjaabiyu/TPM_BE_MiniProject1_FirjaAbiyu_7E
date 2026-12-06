@@ -14,7 +14,7 @@ Jalankan lewat static server lokal:
 **Opsi 1 — Python (tanpa instalasi tambahan)**
 
 ```bash
-cd TPM_BE_MiniProject1_FirjaAbiyuAlhilali_LB75
+cd TPM_BE_MiniProject1_FirjaAbiyu_7E
 python3 -m http.server 5500
 # buka http://localhost:5500
 ```
@@ -30,7 +30,7 @@ npm run dev     # setara perintah python di atas
 ## Struktur folder
 
 ```
-TPM_BE_MiniProject1_FirjaAbiyuAlhilali_LB75/
+TPM_BE_MiniProject1_FirjaAbiyu_7E/
 ├── index.html
 ├── css/
 │   └── style.css
@@ -47,15 +47,6 @@ TPM_BE_MiniProject1_FirjaAbiyuAlhilali_LB75/
 ├── package.json
 └── README.md
 ```
-
-Pemisahan peran:
-
-| Lapisan | File | Fungsi | 
-|---|---|---|---|
-| Data | `src/data/state.js` | menyimpan array of objects, CRUD, filter, urutan, statistik |
-| Utilitas | `src/utils/*.js` | validasi, perhitungan, simulasi jaringan |
-| Tampilan | `src/ui/render.js` | membuat elemen, mengisi teks, menampilkan error | 
-| Controller | `src/app.js` | membaca input, memanggil data/async, meminta render |
 
 ---
 
